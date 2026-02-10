@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For my pretty perfect princess ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: "Courier New", monospace;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ff002b, #2a00e6);
+    }
+
+    .bg-slideshow {
+      position: fixed;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.5s ease, background-image 1.5s ease;
+      z-index: -1;
+    }
+
+    .card {
+      background: linear-gradient(135deg, #000000, #880000);
+      border-radius: 20px;
+      padding: 40px;
+      width: 90%;
+      max-width: 480px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      backdrop-filter: blur(6px);
+      color: #940000;
+    }
+
+    h1 { 
+      color: (135deg, #ff002b, #2f00ff);
+    }
+
+    .heart {
+      font-size: 48px;
+      animation: pulse 1.5s infinite;
+      margin-bottom: 10px;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    .buttons {
+      margin-top: 30px;
+      position: relative;
+      height: 80px;
+      transition: opacity 0.6s ease;
+    }
+
+    button {
+      padding: 12px 26px;
+      font-size: 18px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      position: absolute;
+    }
+
+    #yes {
+      background: #ec2424a2;
+      color: white;
+      left: 30%;
+    }
+
+    #no {
+      background: #e29191;
+      color: #050102;
+      left: 55%;
+    }
+
+    .message {
+      margin-top: 25px;
+      font-size: 18px;
+      ;color: #b476ee;
+    
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-slideshow" id="bg"></div>
+
+  <div class="card">
+    <div class="heart">❤️</div>
+    <h1>Zahraa Sabri will you be my valentine xp <small> 
+      <small>from:your secret lover :P  <small></small> </h1>
+
+    <div class="buttons">
+      <button id="yes">Yes!! XP</button>
+      <button id="no">No >: </button>
+    </div>
+
+    <div class="message" id="message"></div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const message = document.getElementById("message");
+    const buttons = document.querySelector(".buttons");
+    const bg = document.getElementById("bg");
+
+    
+    const photos = [
+      "vladi gey/v1.png",
+      "v2.png",
+      "v3.png",
+      "v4.png"
+    ];
+
+    let current = 0;
+
+    noBtn.addEventListener("mouseover", () => {
+      noBtn.style.left = Math.random() * 70 + "%";
+      noBtn.style.top = Math.random() * 40 + "px";
+    });
+
+    yesBtn.addEventListener("click", () => {
+      buttons.style.opacity = "0";
+      setTimeout(() => buttons.style.display = "none", 600);
+
+      bg.style.opacity = "0.35";
+      bg.style.backgroundImage = `url(${photos[0]})`;
+
+      setInterval(() => {
+        current = (current + 1) % photos.length;
+        bg.style.backgroundImage = `url(${photos[current]})`;
+      }, 4000);
+
+      message.innerHTML = `
+        <br/><br/>
+        GASP XP YOU SAID YES??! XPP i love you so so so so much my love you make me so so so happy and i cant wait to spend all my years with you
+        i love you so so so much and xp i hope i can make you happy forever and ever.You are the most perfect and the most beautiful girl in the whole world xppp   🖤💙💗💗💙🖤😙😙😙<br/>
+        <code>MWWWWWWWWWWWWWWWWAH xp im really lucky to have you in my life  &lt;3</code>
+      `;
+    });
+  </script>
+
+</body>
+</html>
